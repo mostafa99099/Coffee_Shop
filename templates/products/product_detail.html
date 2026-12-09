@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+    {% block title %}
+    product_detail  | coffee shop
+    {% endblock %}
+    {% block content %}
+    <h1>
+ product_detail  | coffee shop
+ </h1>
+
+              <h1>{{product_name}}</h1>
+              <hr>
+              <hr>
+              <hr>
+            <img src="{{ product_image.url }}" alt="{{ product_name }}">
+              <hr>
+              <hr>
+              <hr>
+              <h1>{{product_price}}</h1>
+              <hr>
+              <hr>
+              <hr>
+              <p>{{product_description}}</p>
+              <hr>
+              <hr>
+              <hr>
+    {% endblock %}
+

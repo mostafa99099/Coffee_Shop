@@ -1,35 +1,21 @@
 {% extends 'base.html' %}
-
-
     {% block title %}
-
     products  | coffee shop
-
     {% endblock %}
-
-
     {% block content %}
-
     <h1>
         <p>
             mane menu | content poducts coffee   
         </p>
-    </h1>
-          
+    </h1> 
           {% for product in products %}
                 <hr>
                 <hr>
                 <hr>
-                <h1>اسم محصول : {{ product.name }}</h1>
+                <a href="{% url 'product_detail' product.slug %}"><h1>اسم محصول : {{ product.name }}</h1></a>
                 <img src="{{ product.image.url }}" alt="{{ product.name }}">
                 <h1> قیمت محصول : {{ product.price }}</h1>
-                <h1> لیک محصول: {{ product.slug }}</h1>
-
-                
-                
-            {% endfor %}
-         
-
-        
+                <h1> لیک محصول: {{ product.slug }}</h1>                
+            {% endfor %}             
     {% endblock %}
 
