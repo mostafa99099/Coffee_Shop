@@ -4,12 +4,6 @@ from django.contrib import messages
 from django.contrib.auth import login , logout
 from django.contrib.auth.forms import AuthenticationForm
 
-
-# def accounts(request):
-#     return render(request, 'accounts/accounts.html')
-
-
-
 def signup_view(request):
     if request.method == 'POST':
         form = Form(request.POST)

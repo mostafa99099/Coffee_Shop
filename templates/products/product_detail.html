@@ -3,25 +3,30 @@
     product_detail  | coffee shop
     {% endblock %}
     {% block content %}
-    <h1>
- product_detail  | coffee shop
- </h1>
+<h2>نظرات کاربران</h2>
 
-              <h1>{{product_name}}</h1>
-              <hr>
-              <hr>
-              <hr>
-            <img src="{{ product_image.url }}" alt="{{ product_name }}">
-              <hr>
-              <hr>
-              <hr>
-              <h1>{{product_price}}</h1>
-              <hr>
-              <hr>
-              <hr>
-              <p>{{product_description}}</p>
-              <hr>
-              <hr>
-              <hr>
+{% for comment in comments %}
+
+    <p>{{ comment.text }}</p>
+    <hr>
+
+{% empty %}
+
+    <p>هنوز نظری ثبت نشده است.</p>
+
+{% endfor %}
+
+
+<h2>ثبت نظر جدید</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <textarea name="comment_text"
+              placeholder="نظر خود را بنویسید..."></textarea>
+
+    <button type="submit">ثبت نظر</button>
+</form>
+          
     {% endblock %}
 
