@@ -18,3 +18,15 @@ img {
     width: 100px;
     height: auto;
 }
+        .like-button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .like-button:hover {
+            background-color: #c0392b;
+        }

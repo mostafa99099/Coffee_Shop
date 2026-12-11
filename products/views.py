@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Product, Comment
+from .models import Product, Comment, Like
 
 # Create your views here.
 
@@ -20,6 +20,8 @@ def products(request):
 def product_detail(request, slug):
 
     product = get_object_or_404(Product, slug=slug)
+    likes_count = Like.objects.filter(product=product).count()
+
 
     if request.method == "POST":
 
@@ -47,10 +49,30 @@ def product_detail(request, slug):
         "product_price": product.price,
         "product_description": product.description,
         "comments": comments,
+        "product_slug": product.slug,
+        "likes_count": likes_count,
     }
 
     return render(request, "products/product_detail.html", context)
+def like_product(request, slug):
 
-    
-     
-    
+    product = get_object_or_404(Product, slug=slug)
+
+    if request.method == 'POST':
+
+        if request.user.is_authenticated:
+
+            like, created = Like.objects.get_or_create(
+                product=product,
+                user=request.user
+            )
+
+            if not created:
+                like.delete()
+
+            return redirect('product_detail', slug=slug)
+
+        else:
+            return redirect('login')
+
+    return redirect('product_detail', slug=slug)

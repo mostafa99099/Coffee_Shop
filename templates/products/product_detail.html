@@ -27,6 +27,17 @@
 
     <button type="submit">ثبت نظر</button>
 </form>
-          
+<hr>
+<hr>
+<p>❤️ {{ likes_count }} لایک</p>
+<hr>
+<hr>
+<form action="{% url 'like_product' product_slug %}" method="POST">
+    {% csrf_token %}
+
+    <button type="submit" class="like-button">
+        ❤️ لایک کن
+    </button>
+</form>
     {% endblock %}
 

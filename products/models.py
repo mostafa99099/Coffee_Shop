@@ -40,4 +40,18 @@ class Comment(models.Model):
 
     def __str__(self):   
         return self.text[:30] + ("..." if len(self.text) > 30 else "")
- 
+
+
+class Like(models.Model):
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+
+    class  Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'product'],
+                name="constraints_like"
+            )
+        ]
+    def __str__(self):
+        return super().__str__()
