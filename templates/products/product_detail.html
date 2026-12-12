@@ -1,43 +1,119 @@
+
 {% extends 'base.html' %}
-    {% block title %}
-    product_detail  | coffee shop
-    {% endblock %}
-    {% block content %}
-<h2>نظرات کاربران</h2>
 
-{% for comment in comments %}
+{% block title %}
+    {{ product_name }} | Coffee Shop
+{% endblock %}
 
-    <p>{{ comment.text }}</p>
-    <hr>
+{% block content %}
 
-{% empty %}
+<div class="product-detail-page">
 
-    <p>هنوز نظری ثبت نشده است.</p>
+    <!-- Product Information -->
+    <section class="product-card">
 
-{% endfor %}
+        <div class="product-image">
+            <img src="{{ product_image.url }}" alt="{{ product_name }}">
+        </div>
 
+        <div class="product-info">
 
-<h2>ثبت نظر جدید</h2>
+            <span class="product-label">COFFEE SHOP MJ</span>
 
-<form method="POST">
-    {% csrf_token %}
+            <h1>{{ product_name }}</h1>
 
-    <textarea name="comment_text"
-              placeholder="نظر خود را بنویسید..."></textarea>
+            <div class="product-price">
+                {{ product_price }} تومان
+            </div>
 
-    <button type="submit">ثبت نظر</button>
-</form>
-<hr>
-<hr>
-<p>❤️ {{ likes_count }} لایک</p>
-<hr>
-<hr>
-<form action="{% url 'like_product' product_slug %}" method="POST">
-    {% csrf_token %}
+            <p class="product-description">
+                {{ product_description }}
+            </p>
 
-    <button type="submit" class="like-button">
-        ❤️ لایک کن
-    </button>
-</form>
-    {% endblock %}
+            <div class="product-actions">
 
+                <form action="{% url 'like_product' product_slug %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="like-button">
+                        ❤️ لایک کن
+                    </button>
+                </form>
+
+                <button
+                    type="button"
+                    id="share-button"
+                    data-product-url="{{ product_url }}"
+                    class="share-button">
+                    🔗 اشتراک‌گذاری
+                </button>
+
+            </div>
+
+            <div class="likes-count">
+                ❤️ {{ likes_count }} نفر این محصول را پسندیده‌اند
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Comments Section -->
+    <section class="comments-section">
+
+        <h2>نظرات کاربران</h2>
+
+        <div class="comments-list">
+
+            {% for comment in comments %}
+
+                <article class="comment-card">
+
+                    <div class="comment-user">
+                        {% if comment.user %}
+                            👤 {{ comment.user.username }}
+                        {% else %}
+                            👤 کاربر حذف شده
+                        {% endif %}
+                    </div>
+
+                    <p>{{ comment.text }}</p>
+
+                </article>
+
+            {% empty %}
+
+                <p class="empty-comments">
+                    هنوز نظری برای این محصول ثبت نشده است.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- New Comment Form -->
+        <div class="comment-form-container">
+
+            <h3>نظر خودت رو ثبت کن</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <textarea
+                    name="comment_text"
+                    placeholder="نظرت درباره این محصول چیه؟"
+                    maxlength="300"
+                    required></textarea>
+
+                <button type="submit" class="comment-submit">
+                    ثبت نظر
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

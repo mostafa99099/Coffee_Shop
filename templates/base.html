@@ -1,15 +1,21 @@
+
 {% load static %}
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Coffee Shop
-        {% endblock %}</title>
 
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>
+        {% block title %}
+            Coffee Shop MJ
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     {% block extra_css %}
     {% endblock %}
@@ -17,58 +23,118 @@
 
 <body>
 
-    <header>
-        <nav>
-            <ul>
+    <!-- Header -->
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="{% url 'Base_Home' %}" class="brand">
+
+                <img
+                    src="{% static 'images/logo.png' %}"
+                    alt="Coffee Shop Logo">
+
+                <span>COFFEE SHOP MJ</span>
+
+            </a>
+
+            <!-- Navigation -->
+            <nav class="main-navigation">
+
+                <ul>
+
+                    <li>
+                        <a href="{% url 'Base_Home' %}">خانه</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'products' %}">محصولات</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'orders' %}">سفارش‌ها</a>
+                    </li>
+
+                    <li>
+                        <a href="#">درباره ما</a>
+                    </li>
+
+                    <li>
+                        <a href="#">ارتباط با ما</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- User Account -->
+            <div class="user-navigation">
 
                 {% if user.is_authenticated %}
 
-                  <h1><span>Welcome, {{ user.username }}</span></h1>
+                    <span class="welcome-user">
+                        خوش آمدی، {{ user.username }}
+                    </span>
 
-                    <h1><a href="#">Profile</a></h1>
+                    <a href="#" class="profile-link">
+                        پروفایل
+                    </a>
 
                     <form method="POST" action="{% url 'logout' %}">
                         {% csrf_token %}
-                        <button type="submit">Logout</button>
+
+                        <button type="submit" class="logout-button">
+                            خروج
+                        </button>
+
                     </form>
-                    <hr>
 
                 {% else %}
-                 
-                    <a href="{% url 'login' %}">Login</a>
-                    <a href="{% url 'accounts' %}">Sign Up</a>
+
+                    <a href="{% url 'login' %}" class="login-link">
+                        ورود
+                    </a>
+
+                    <a href="{% url 'accounts' %}" class="signup-link">
+                        ثبت‌نام
+                    </a>
 
                 {% endif %}
-   <hr>
-                <li><img src="{% static 'images/logo.png' %}" alt="Coffee Shop logo"></li>
-                <li><h1>COFFEE SHOP MJ</h1></li>
-                <li><a href="{% url 'Base_Home' %}">home</a></li>
-                <li><a href="{% url 'products' %}">Products</a></li>
-                <li><a href="http://127.0.0.1:8000/admin/">admin_django</a></li>
-                <li><a href="{% url 'orders' %}">orders</a></li>
-                <li><a href="{% url 'accounts' %}">User Account</a></li>
-                <li><a href="">Contact Us</a></li>
-                <li><a href="">Main Content</a></li>
-                <li><a href="">Messages</a></li>
-                <li><a href="">About Us</a></li>
-                <li><a href="">search</a></li>
-            </ul>
-        </nav>
-    </header>
-   
 
-    <main>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
         {% block content %}
         {% endblock %}
+
     </main>
 
-    <footer>
-        <!-- Footer -->
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <h3>COFFEE SHOP MJ</h3>
+
+        <p>
+            تجربه‌ای متفاوت از دنیای قهوه
+        </p>
+
+        <p class="footer-copy">
+            © تمامی حقوق برای Coffee Shop MJ محفوظ است.
+        </p>
+
     </footer>
 
+    <!-- JavaScript -->
     <script src="{% static 'js/script.js' %}"></script>
 
-    {% block extra_js %}{% endblock %}
+    {% block extra_js %}
+    {% endblock %}
 
 </body>
 </html>

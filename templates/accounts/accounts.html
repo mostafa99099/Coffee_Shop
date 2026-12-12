@@ -1,19 +1,42 @@
+
 {% extends 'base.html' %}
 
+{% block title %}
+    My Account | Coffee Shop
+{% endblock %}
 
-    {% block title %}
+{% block content %}
 
-    accounts  | coffee shop
+<div class="accounts-container">
 
-    {% endblock %}
+    <div class="accounts-content">
+        <span class="section-label">COFFEE SHOP</span>
 
+        <h1>Welcome to Your Account</h1>
 
-    {% block content %}
-
-    <h1>
         <p>
-           login | content accounts    
+            Manage your Coffee Shop account and enjoy shopping.
         </p>
-    </h1>
 
-    {% endblock %}
+        {% if user.is_authenticated %}
+            <h3>Hello, {{ user.username }}!</h3>
+
+            <a href="{% url 'products' %}" class="account-button">
+                Explore Products
+            </a>
+        {% else %}
+            <div class="account-actions">
+                <a href="{% url 'login' %}" class="account-button">
+                    Login
+                </a>
+
+                <a href="{% url 'accounts' %}" class="account-button secondary">
+                    Sign Up
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

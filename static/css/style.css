@@ -1,32 +1,673 @@
+
+/* =========================================
+   1. GENERAL SETTINGS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: black;
+    margin: 0;
+    background: #f8f4ef;
+    color: #3e2723;
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.main-content {
+    min-height: 65vh;
+}
+
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.site-header {
+    background: #3e2723;
     color: white;
+    padding: 15px 5%;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.main-navigation ul {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.main-navigation a {
+    color: white;
+    transition: 0.2s;
+}
+
+.main-navigation a:hover {
+    color: #d7b899;
+}
+
+.user-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.user-navigation form {
+    margin: 0;
+}
+
+.welcome-user {
+    color: #e6d5c3;
+    font-size: 13px;
+}
+
+.login-link,
+.signup-link,
+.profile-link,
+.logout-button {
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.login-link,
+.profile-link {
+    background: #6d4c41;
+    color: white;
+}
+
+.signup-link {
+    background: #d7b899;
+    color: #3e2723;
+}
+
+.logout-button {
+    border: none;
+    background: #8d5145;
+    color: white;
+}
+
+
+/* =========================================
+   3. PRODUCTS PAGE
+========================================= */
+
+.products-page {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.products-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-label {
+    color: #a1887f;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.products-heading h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.products-heading p {
+    color: #8d6e63;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.product-item {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(62, 39, 35, 0.08);
+    transition: 0.25s;
+}
+
+.product-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 9px 25px rgba(62, 39, 35, 0.15);
+}
+
+.product-image-link {
+    display: block;
+}
+
+.product-list-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-card-info {
+    padding: 20px;
     text-align: center;
 }
 
-h1 {
-    color: orange;
-    text-align: center;
-}
-li {
-    color: orange;
-    text-align: center;
-    font-size: xx-large;
+.product-card-info h2 {
+    font-size: 20px;
+    margin: 5px 0 15px;
 }
 
-img {
-    width: 100px;
-    height: auto;
+.product-list-price {
+    color: #795548;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
-        .like-button {
-            padding: 10px 20px;
-            font-size: 18px;
-            cursor: pointer;
-            background-color: #e74c3c;
-            color: white;
-            border: none;
-            border-radius: 5px;
-        }
-        .like-button:hover {
-            background-color: #c0392b;
-        }
+
+.product-view-button {
+    display: inline-block;
+    background: #795548;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.product-view-button:hover {
+    background: #4e342e;
+}
+
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   4. PRODUCT DETAIL
+========================================= */
+
+.product-detail-page {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.product-card {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background: #fffaf4;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.product-image,
+.product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.product-label {
+    color: #a1887f;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.product-info h1 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.product-price {
+    color: #795548;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.product-description {
+    line-height: 2;
+    color: #6d4c41;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.like-button,
+.share-button,
+.comment-submit {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.like-button,
+.comment-submit {
+    background: #795548;
+    color: white;
+}
+
+.share-button {
+    background: #efebe9;
+    color: #4e342e;
+}
+
+.like-button:hover,
+.comment-submit:hover {
+    background: #4e342e;
+}
+
+.share-button:hover {
+    background: #d7ccc8;
+}
+
+.likes-count {
+    margin-top: 20px;
+    color: #795548;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   5. COMMENTS
+========================================= */
+
+.comments-section {
+    margin-top: 45px;
+    background: #fffaf4;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.comments-section h2 {
+    border-bottom: 2px solid #d7ccc8;
+    padding-bottom: 15px;
+}
+
+.comment-card {
+    background: white;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-right: 4px solid #8d6e63;
+}
+
+.comment-user {
+    font-weight: bold;
+    color: #795548;
+    margin-bottom: 10px;
+}
+
+.comment-card p {
+    line-height: 1.8;
+}
+
+.empty-comments {
+    color: #9e9e9e;
+    padding: 15px 0;
+}
+
+.comment-form-container {
+    margin-top: 35px;
+}
+
+.comment-form-container textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 1px solid #d7ccc8;
+    border-radius: 10px;
+    resize: vertical;
+    font-size: 14px;
+    background: white;
+}
+
+.comment-submit {
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   6. SIGNUP AND LOGIN
+========================================= */
+
+.signup-container,
+.login-container {
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #fffaf4;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.signup-container h2,
+.login-container h2 {
+    color: #4e342e;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.signup-container > p,
+.login-container > p {
+    color: #8d6e63;
+    line-height: 1.8;
+}
+
+.signup-container form,
+.login-container form {
+    margin-top: 25px;
+    text-align: right;
+}
+
+.signup-container form p,
+.login-container form p {
+    margin-bottom: 18px;
+}
+
+.signup-container label,
+.login-container label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5d4037;
+    font-weight: bold;
+}
+
+.signup-container input,
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7ccc8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.signup-container input:focus,
+.login-container input:focus {
+    border-color: #795548;
+    box-shadow: 0 0 5px rgba(121, 85, 72, 0.2);
+}
+
+.signup-container button,
+.login-container button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #795548;
+    color: white;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.signup-container button:hover,
+.login-container button:hover {
+    background: #4e342e;
+}
+
+.signup-container .login-link,
+.login-container .signup-link {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #795548;
+}
+
+.signup-container .login-link a,
+.login-container .signup-link a {
+    color: #8d5145;
+    font-weight: bold;
+}
+
+.signup-container .login-link a:hover,
+.login-container .signup-link a:hover {
+    color: #3e2723;
+}
+
+.signup-container .errorlist,
+.login-container .errorlist {
+    color: #c62828;
+    font-size: 12px;
+    text-align: right;
+    padding-right: 20px;
+}
+
+
+/* =========================================
+   7. ACCOUNTS PAGE
+========================================= */
+
+.accounts-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.accounts-content {
+    text-align: center;
+    background: #fffaf4;
+    padding: 60px 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.accounts-content h1 {
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.accounts-content p {
+    color: #8d6e63;
+    line-height: 2;
+}
+
+.accounts-content h3 {
+    color: #795548;
+    margin: 25px 0;
+}
+
+.account-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.account-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #795548;
+    color: white;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.account-button:hover {
+    background: #4e342e;
+}
+
+.account-button.secondary {
+    background: #d7b899;
+    color: #3e2723;
+}
+
+.account-button.secondary:hover {
+    background: #c5a989;
+}
+
+
+/* =========================================
+   8. FOOTER
+========================================= */
+
+.site-footer {
+    margin-top: 60px;
+    padding: 35px 20px;
+    background: #3e2723;
+    color: #f8f4ef;
+    text-align: center;
+}
+
+.site-footer h3 {
+    letter-spacing: 2px;
+}
+
+.site-footer p {
+    color: #d7ccc8;
+}
+
+.footer-copy {
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   9. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .header-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .product-card {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .product-image,
+    .product-info {
+        width: 100%;
+    }
+
+    .product-image img {
+        height: 250px;
+    }
+
+    .product-info h1 {
+        font-size: 24px;
+    }
+
+    .comments-section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-navigation ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .header-container {
+        flex-direction: column;
+    }
+
+    .products-heading h1 {
+        font-size: 25px;
+    }
+
+    .product-detail-page {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .signup-container,
+    .login-container {
+        margin: 30px 15px;
+        padding: 25px 20px;
+    }
+
+    .accounts-content {
+        padding: 35px 20px;
+    }
+
+    .accounts-content h1 {
+        font-size: 24px;
+    }
+
+    .account-actions {
+        flex-direction: column;
+    }
+}

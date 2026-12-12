@@ -19,9 +19,10 @@ def products(request):
 
 def product_detail(request, slug):
 
+
     product = get_object_or_404(Product, slug=slug)
     likes_count = Like.objects.filter(product=product).count()
-
+    product_url = request.build_absolute_uri()   
 
     if request.method == "POST":
 
@@ -51,7 +52,10 @@ def product_detail(request, slug):
         "comments": comments,
         "product_slug": product.slug,
         "likes_count": likes_count,
-    }
+        "product_url": product_url,
+        'product_created_at':product.created_at,
+        'product_stock':product.stock,
+        }
 
     return render(request, "products/product_detail.html", context)
 def like_product(request, slug):

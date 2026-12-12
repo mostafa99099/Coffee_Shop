@@ -1,21 +1,81 @@
-{% extends 'base.html' %}
-    {% block title %}
-    products  | coffee shop
-    {% endblock %}
-    {% block content %}
-    <h1>
-        <p>
-            mane menu | content poducts coffee   
-        </p>
-    </h1> 
-          {% for product in products %}
-                <hr>
-                <hr>
-                <hr>
-                <a href="{% url 'product_detail' product.slug %}"><h1>اسم محصول : {{ product.name }}</h1></a>
-                <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                <h1> قیمت محصول : {{ product.price }}</h1>
-                <h1> لیک محصول: {{ product.slug }}</h1>                
-            {% endfor %}             
-    {% endblock %}
 
+{% extends 'base.html' %}
+
+{% block title %}
+    محصولات | Coffee Shop MJ
+{% endblock %}
+
+{% block content %}
+
+<section class="products-page">
+
+    <div class="products-heading">
+        <span class="section-label">COFFEE SHOP MJ</span>
+        <h1>منوی محصولات</h1>
+        <p>قهوه مورد علاقه‌ات رو انتخاب کن.</p>
+        
+    </div>
+   <form method="GET" action="{% url 'products' %}" class="search-form">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="جستجوی محصولات..."
+    >
+
+    <button type="submit">جستجو</button>
+
+</form>
+<hr>
+
+    <div class="products-grid">
+ 
+        {% for product in products %}
+
+            <article class="product-item">
+
+                <a href="{% url 'product_detail' product.slug %}"
+                   class="product-image-link">
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                        class="product-list-image">
+
+                </a>
+
+                <div class="product-card-info">
+
+                    <h2>
+                        <a href="{% url 'product_detail' product.slug %}">
+                            {{ product.name }}
+                        </a>
+                    </h2>
+
+                    <p class="product-list-price">
+                        {{ product.price }} تومان
+                    </p>
+
+                    <a href="{% url 'product_detail' product.slug %}"
+                       class="product-view-button">
+                        مشاهده محصول
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="no-products">
+                <h2>هنوز محصولی ثبت نشده است.</h2>
+                <p>به‌زودی محصولات جدید اضافه می‌شوند.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
